@@ -190,24 +190,27 @@
 
       const partyDate = new Date(this.value + 'T12:00:00');
 
-      const seniorPhotoDate = subtractWeeks(partyDate, 15); // Session ~15 weeks before
-      const galleryReadyDate = addWeeks(seniorPhotoDate, 4); // Gallery ready 4 weeks after session
+      // Senior photo session ~17 weeks before party
+      // Gallery ready 4 weeks after session
+      // Design deadline ~12 weeks before party (gives ~3 weeks after gallery)
+      const seniorPhotoDate = subtractWeeks(partyDate, 17);
+      const galleryReadyDate = addWeeks(seniorPhotoDate, 4);
 
       const items = [
         {
           date: seniorPhotoDate,
-          label: "Senior photo session should happen on or before"
+          label: "Shoot with Heather on or before"
         },
         {
           date: galleryReadyDate,
-          label: "Gallery will be ready by"
+          label: "Your gallery will be ready by"
+        },
+        {
+          date: subtractWeeks(partyDate, 12),
+          label: "Choose your template from Heather’s custom Gradalogue (over 400 grad card designs + return address & closure stickers) and finalize your design by"
         },
         {
           date: subtractWeeks(partyDate, 9.5),
-          label: "Finalize design & place your order by"
-        },
-        {
-          date: subtractWeeks(partyDate, 7.5),
           label: "Grad products delivered by"
         },
         {
