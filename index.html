@@ -182,28 +182,50 @@
       return d;
     }
 
-    function sendHeight() {
-      const height = document.body.scrollHeight;
-      window.parent.postMessage({ type: 'resize', height: height }, '*');
-    }
-
     partyDateInput.addEventListener('change', function() {
       if (!this.value) {
         results.style.display = 'none';
-        sendHeight();
         return;
       }
 
       const partyDate = new Date(this.value + 'T12:00:00');
 
+      const seniorPhotoDate = subtractWeeks(partyDate, 15); // Session ~15 weeks before
+      const galleryReadyDate = addWeeks(seniorPhotoDate, 4); // Gallery ready 4 weeks after session
+
       const items = [
-        { date: subtractWeeks(partyDate, 11), label: "Senior photos should be completed by" },
-        { date: subtractWeeks(partyDate, 9.5), label: "Finalize design & place your order by" },
-        { date: subtractWeeks(partyDate, 7.5), label: "Grad products delivered by" },
-        { date: subtractWeeks(partyDate, 7), label: "Send invitations by" },
-        { date: subtractWeeks(partyDate, 2.5), label: "RSVP deadline" },
-        { date: partyDate, label: "Graduation Party 🎉" },
-        { date: addWeeks(partyDate, 4), label: "Send thank you cards by" }
+        {
+          date: seniorPhotoDate,
+          label: "Senior photo session should happen on or before"
+        },
+        {
+          date: galleryReadyDate,
+          label: "Gallery will be ready by"
+        },
+        {
+          date: subtractWeeks(partyDate, 9.5),
+          label: "Finalize design & place your order by"
+        },
+        {
+          date: subtractWeeks(partyDate, 7.5),
+          label: "Grad products delivered by"
+        },
+        {
+          date: subtractWeeks(partyDate, 7),
+          label: "Send invitations by"
+        },
+        {
+          date: subtractWeeks(partyDate, 2.5),
+          label: "RSVP deadline"
+        },
+        {
+          date: partyDate,
+          label: "Graduation Party 🎉"
+        },
+        {
+          date: addWeeks(partyDate, 4),
+          label: "Send thank you cards by"
+        }
       ];
 
       timeline.innerHTML = items.map(item => `
@@ -214,12 +236,7 @@
       `).join('');
 
       results.style.display = 'block';
-      setTimeout(sendHeight, 50);
     });
-
-    // Send initial height
-    window.addEventListener('load', sendHeight);
-    window.addEventListener('resize', sendHeight);
   </script>
 </body>
 </html>
